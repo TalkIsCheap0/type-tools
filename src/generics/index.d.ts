@@ -48,7 +48,7 @@
   * const obj: AtLeastRequireOneExp = { a: '' }
   * const obj2: AtLeastRequireOneExp = { b: 0 }
   */
- type AtLeastRequireOne<
+ export type AtLeastRequireOne<
    ObjectType,
    KeysType extends keyof ObjectType = keyof ObjectType,
    > = {
