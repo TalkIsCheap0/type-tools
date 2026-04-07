@@ -16,9 +16,11 @@
   * 相当于
   * type DeepPartialExp = { a?: { b?: { c?: string } }, b?: number }
   */
- export type DeepPartial<T> = {
-   [P in keyof T]?: DeepPartial<T[P]>;
- };
+ export type DeepPartial<T> = T extends (infer U)[]
+   ? DeepPartial<U>[]
+   : {
+       [P in keyof T]?: DeepPartial<T[P]>;
+     };
  
  /**
   * 允许未知的键
@@ -48,7 +50,7 @@
   * const obj: AtLeastRequireOneExp = { a: '' }
   * const obj2: AtLeastRequireOneExp = { b: 0 }
   */
- type AtLeastRequireOne<
+ export type AtLeastRequireOne<
    ObjectType,
    KeysType extends keyof ObjectType = keyof ObjectType,
    > = {
